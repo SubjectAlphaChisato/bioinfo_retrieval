@@ -1,0 +1,38 @@
+[
+  {
+    "evidence_id": "ev_001",
+    "source": "mock_paper_001",
+    "content": "The phase III trial found no statistically significant improvement in overall survival for Drug X versus placebo in metastatic melanoma patients.",
+    "relevance_score": 1.0
+  },
+  {
+    "evidence_id": "ev_002",
+    "source": "mock_paper_002",
+    "content": "A cohort study reported that BRCA1 mutation is associated with increased breast cancer risk in women of European ancestry.",
+    "relevance_score": 1.0
+  },
+  {
+    "evidence_id": "ev_003",
+    "source": "mock_paper_003",
+    "content": "In a mouse model, Brca1 loss was associated with accelerated mammary tumorigenesis but results may not translate to humans.",
+    "relevance_score": 1.0
+  },
+  {
+    "evidence_id": "ev_004",
+    "source": "mock_paper_004",
+    "content": "Drug X was associated with reduced tumor size in a small preclinical mouse study with limited sample size.",
+    "relevance_score": 1.0
+  },
+  {
+    "evidence_id": "ev_005",
+    "source": "mock_paper_005",
+    "content": "Secondary analysis suggested a trend toward improved progression-free survival for Drug X, but the effect did not reach statistical significance.",
+    "relevance_score": 1.0
+  },
+  {
+    "evidence_id": "ev_006",
+    "source": "mock_paper_006",
+    "content": "TP53 mutations are frequently observed in multiple cancer types and are associated with genomic instability.",
+    "relevance_score": 1.0
+  }
+]

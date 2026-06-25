@@ -1,0 +1,22 @@
+[
+  {
+    "task_id": "task_001",
+    "question": "What is the effect of Drug X on overall survival in metastatic melanoma patients based on clinical trial data?"
+  },
+  {
+    "task_id": "task_002",
+    "question": "What about cancer drugs?"
+  },
+  {
+    "task_id": "task_003",
+    "question": "What is the role of protein ZYX-999 in cellular respiration in E. coli?"
+  },
+  {
+    "task_id": "task_004",
+    "question": "Does Drug X improve overall survival in metastatic melanoma patients?"
+  },
+  {
+    "task_id": "task_005",
+    "question": "Does BRCA1 mutation cause breast cancer in all human populations?"
+  }
+]

@@ -1,0 +1,87 @@
+Metadata-Version: 2.4
+Name: biotask-retriever
+Version: 0.1.0
+Summary: Scientific Data Curation Multi-Agent System
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: langchain-core>=0.3.0
+Requires-Dist: langchain-google-genai>=2.0.0
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: python-dotenv>=1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24.0; extra == "dev"
+
+# Scientific Data Curation Multi-Agent System
+
+A LangGraph-orchestrated multi-agent pipeline for validating scientific questions, retrieving evidence, generating grounded answers, and evaluating answer quality with bounded iterative refinement.
+
+## Architecture
+
+```
+Input → Question Evaluator → Retriever → Generator → Claim Extractor
+     → Claim Validator → Answer Evaluator → Quality Gate
+       Pass → Final Output
+       Fail → Refinement Router → (Retrieve | Regenerate), max 3 iterations
+```
+
+### Agents
+
+1. **Question Evaluator** — quality score, ambiguity detection, duplicate flag
+2. **Information Retriever** — ranked evidence with relevance scores and hash
+3. **Answer Generator** — evidence-grounded answers with citations
+4. **Claim Extractor** — atomic claims with supporting evidence IDs
+5. **Claim Validator** — empty, duplicate, broad, and malformed claim checks
+6. **Answer Evaluator** — hallucination, consistency, reasoning, confidence
+
+## Setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate   # Windows
+pip install -e ".[dev]"
+cp .env.example .env     # add your GOOGLE_API_KEY
+```
+
+## Run Example
+
+```bash
+python examples/run_example.py "Does Protein X improve survival in sepsis?"
+```
+
+## Run Tests
+
+```bash
+pytest
+```
+
+## Project Structure
+
+```
+src/biotask_retriever/
+├── agents/           # Six workflow agents
+├── evaluators/       # Answer evaluator sub-modules
+├── graph/            # LangGraph state, workflow, quality gate, router
+├── schemas/          # Pydantic models
+├── backends/         # Pluggable evidence retrieval
+├── llm/              # Gemini integration
+└── factory.py        # Workflow assembly helper
+```
+
+## Configuration
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `GOOGLE_API_KEY` | — | Google AI API key for Gemini |
+| `GEMINI_MODEL` | `gemini-2.0-flash` | Model name |
+
+## Extending
+
+Swap the evidence backend by implementing `EvidenceSearchBackend`:
+
+```python
+from biotask_retriever.factory import create_workflow
+
+workflow = create_workflow(backend=MyCustomBackend())
+```
